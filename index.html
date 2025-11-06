@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+  <html lang="zh-TW">
+  <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>課程啟動器</title>
+      <style>
+          body {
+              font-family: Arial, sans-serif;
+              padding: 40px;
+              background-color: #f0f0f0;
+              display: flex;
+              flex-direction: column;
+              align-items: center;
+              justify-content: center;
+              min-height: 100vh;
+              margin: 0;
+          }
+          h1 {
+              color: #333;
+              margin-bottom: 40px;
+          }
+          .course-btn {
+              width: 300px;
+              padding: 20px;
+              font-size: 18px;
+              background-color: #007bff;
+              color: white;
+              border: none;
+              border-radius: 8px;
+              cursor: pointer;
+              transition: background-color 0.3s;
+          }
+          .course-btn:hover {
+              background-color: #0056b3;
+          }
+          .course-btn:active {
+              transform: scale(0.98);
+          }
+      </style>
+  </head>
+  <body>
+      <h1>課程啟動器</h1>
+
+      <button class="course-btn" onclick="launchApp('apex')">開啟Apex</button>
+
+      <script>
+          function launchApp(appName) {
+              const message = {
+                  action: 'launchApp',
+                  appName: appName
+              };
+
+              // 發送訊息給 WPF
+              if (window.chrome && window.chrome.webview) {
+                  window.chrome.webview.postMessage(JSON.stringify(message));
+              } else {
+                  alert('測試模式：要啟動 ' + appName);
+              }
+          }
+      </script>
+  </body>
+  </html>
